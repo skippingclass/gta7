@@ -4101,6 +4101,92 @@ function buildArsenalAndCup(s){let gunGrp=ft(s),gDraco=ft(gunGrp),gGlock=ft(gunG
   // Real 3D Weapons + Double Cup + Hennessy/Dom Pérignon + Backwoods/Herb/Spliff/Perc/Xan!
   const grpArm = ft(scene);
   const arm = buildArsenalAndCup(grpArm);
+  // Load real GLB models for trailer (cars + Blender characters + PBR weapons) using shared IndexedDB cache!
+  try{
+    if(location.protocol!=="file:"){
+      globalThis.__THREE_NS=Tt;
+      const __tIdb=()=>{return new Promise((res,rej)=>{if(typeof indexedDB==="undefined")return rej();const q=indexedDB.open("gta7_assets_v5",1);q.onupgradeneeded=()=>{if(!q.result.objectStoreNames.contains("files"))q.result.createObjectStore("files")};q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)})};
+      const __tFetch=async(url)=>{const tm=ms=>new Promise((_,rj)=>setTimeout(()=>rj(new Error("to")),ms));try{const db=await Promise.race([__tIdb(),tm(1500)]);const hit=await Promise.race([new Promise(rs=>{const tx=db.transaction("files","readonly").objectStore("files").get(url);tx.onsuccess=()=>rs(tx.result||null);tx.onerror=()=>rs(null)}),tm(1500)]);if(hit&&hit.byteLength>0)return hit;const r=await fetch(url);if(!r.ok)throw new Error(r.status);const buf=await r.arrayBuffer();try{db.transaction("files","readwrite").objectStore("files").put(buf.slice(0),url)}catch{}return buf}catch{const r=await fetch(url);return await r.arrayBuffer()}};
+      const __loadG=()=>new Promise((res,rej)=>{if(globalThis.GLTFLoader)return res(globalThis.GLTFLoader);const el=document.createElement("script");el.src="assets/vendor/GLTFLoader.js";el.onload=()=>globalThis.GLTFLoader?res(globalThis.GLTFLoader):rej();el.onerror=rej;document.head.appendChild(el)});
+      __loadG().then(GL=>{
+        const ld=new GL();
+        const tLen={niva:4.05,c8:4.63,g63:4.82,priora:4.35,camry:4.88,maybach:5.40,gls600:5.20};
+        // 1. Replace 7 hero cars
+        cars.forEach((car,idx)=>{
+          setTimeout(()=>{
+            __tFetch("assets/models/"+car.id+".glb").then(buf=>ld.parse(buf,"",gltf=>{
+              const raw=gltf.scene,wrap=new Tt.Group,inner=new Tt.Group;
+              if(car.id==="gls600"){const bad=[];raw.traverse(o=>{if(o.name==="Object_45"||o.name==="Object_49")bad.push(o)});bad.forEach(o=>{o.visible=!1;o.parent&&o.parent.remove(o)})}
+              inner.add(raw);wrap.add(inner);raw.updateMatrixWorld(!0);
+              let b=new Tt.Box3().setFromObject(raw),sz=b.getSize(new Tt.Vector3);
+              if(sz.x>sz.z*1.05){inner.rotation.y=Math.PI/2;inner.updateMatrixWorld(!0);b=new Tt.Box3().setFromObject(inner);sz=b.getSize(new Tt.Vector3)}
+              inner.scale.setScalar(sz.z>.001?(tLen[car.id]||4.7)/sz.z:1);inner.updateMatrixWorld(!0);
+              b=new Tt.Box3().setFromObject(inner);const cen=b.getCenter(new Tt.Vector3);
+              let my=b.min.y,tb=new Tt.Box3(),ft2=!1;
+              raw.traverse(o=>{if(!o.isMesh)return;const ms=Array.isArray(o.material)?o.material:[o.material];if(ms.some(m=>/tyre|tire/i.test(m?.name||""))||/tire|tyre/i.test(o.name||"")){tb.expandByObject(o);ft2=!0}});
+              if(ft2&&isFinite(tb.min.y))my=tb.min.y;
+              inner.position.set(-cen.x,-my,-cen.z);
+              raw.traverse(o=>{
+                if(!o.isMesh)return;o.castShadow=!0;o.receiveShadow=!0;
+                const ms=Array.isArray(o.material)?o.material:[o.material];
+                ms.forEach(m=>{
+                  if(!m)return;
+                  const nm=(m.name||"").toLowerCase();
+                  if(car.id==="c8"&&/accelerate_yellow|ext_/.test(nm)){m.map=null;m.color.setHex(car.col);m.metalness=.62;m.roughness=.16;m.needsUpdate=!0}
+                });
+              });
+              car.g.children.forEach(ch=>{if(ch===car.uGlow)return;let kb=!1;ch.traverse(sub=>{if(sub.isMesh&&sub.material===car.hBm)kb=!0});if(!kb)ch.visible=!1});
+              car.g.add(wrap);
+            },()=>{})).catch(()=>{});
+          },idx*120);
+        });
+        // 2. Replace Nettspend & Bleood with Blender GLBs
+        [["nettspend",cNett],["bleood",cBleood]].forEach(([cid,ch],idx)=>{
+          setTimeout(()=>{
+            __tFetch("assets/models/"+cid+".glb").then(buf=>ld.parse(buf,"",gltf=>{
+              const scn=gltf.scene;
+              ch.g.children.forEach(c=>{c.visible=!1});
+              ch.g.scale.set(1,1,1);
+              ch.g.add(scn);
+              ch.body=scn.getObjectByName("Body")||scn;
+              ch.head=scn.getObjectByName("Head")||ch.head;
+              const lL=scn.getObjectByName("LegL"),lR=scn.getObjectByName("LegR");
+              const aL=scn.getObjectByName("ArmL"),aR=scn.getObjectByName("ArmR");
+              if(lL&&lR)ch.legs=[lL,lR];
+              if(aL&&aR)ch.arms=[aL,aR];
+            },()=>{})).catch(()=>{});
+          },(7+idx)*120);
+        });
+        // 3. Replace 4 weapons (Draco, Glock, ARP, M9 Bayonet)
+        const wDefs=[
+          {id:"draco",grp:arm.gDraco,len:.58,pos:[0,-.01,-.24],rot:[0,0,0]},
+          {id:"glock",grp:arm.gGlock,len:.25,pos:[0,.016,-.06],rot:[0,Math.PI,0]},
+          {id:"arp",grp:arm.gArp,len:.58,pos:[0,-.01,-.22],rot:[0,0,0]},
+          {id:"knife",grp:arm.gKnife,len:.34,pos:[.02,-.02,-.1],rot:[-.28,.12,.14]}
+        ];
+        wDefs.forEach((wd,idx)=>{
+          if(!wd.grp)return;
+          setTimeout(()=>{
+            __tFetch("assets/models/"+wd.id+".glb").then(buf=>ld.parse(buf,"",gltf=>{
+              const raw=gltf.scene,wrap=new Tt.Group,inner=new Tt.Group;
+              inner.add(raw);wrap.add(inner);raw.updateMatrixWorld(!0);
+              let b=new Tt.Box3().setFromObject(raw),sz=b.getSize(new Tt.Vector3);
+              if(wd.id==="knife"){raw.traverse(o=>{if(o.isMesh&&o.quaternion)o.quaternion.set(0,0,0,1)});raw.updateMatrixWorld(!0);b=new Tt.Box3().setFromObject(raw);sz=b.getSize(new Tt.Vector3)}
+              else{if(sz.x>=sz.y&&sz.x>=sz.z)inner.rotation.y=Math.PI/2;else if(sz.y>sz.z&&sz.y>sz.x)inner.rotation.x=Math.PI/2}
+              inner.updateMatrixWorld(!0);b=new Tt.Box3().setFromObject(inner);sz=b.getSize(new Tt.Vector3);
+              const mx=Math.max(sz.x,sz.y,sz.z);
+              inner.scale.setScalar(mx>.001?wd.len/mx:1);inner.updateMatrixWorld(!0);
+              b=new Tt.Box3().setFromObject(inner);const cen=b.getCenter(new Tt.Vector3);
+              inner.position.set(-cen.x,-cen.y,-cen.z);
+              wrap.position.set(...wd.pos);wrap.rotation.set(...wd.rot);
+              wd.grp.children.forEach(c=>{c.visible=!1});
+              wd.grp.add(wrap);
+            },()=>{})).catch(()=>{});
+          },(9+idx)*120);
+        });
+      }).catch(()=>{});
+    }
+  }catch{}
   arm.gunGrp.scale.setScalar(5.8); arm.mFlash.scale.setScalar(0.84);
   const tmpV = new Tt.Vector3();
 
