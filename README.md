@@ -11,6 +11,23 @@
 
 </div>
 
+![GTA VII Astana Showcase](./docs/media/showcase.gif)
+
+---
+
+## Скрины и 3D-персонажи
+
+<p align="center">
+  <img src="./docs/media/corvette_c8.jpg" width="49%" alt="Corvette C8 GLB" />
+  <img src="./docs/media/tunecloud_phone.jpg" width="49%" alt="3D-телефон TuneCloud" />
+</p>
+
+<p align="center">
+  <img src="./docs/media/nettspend.png" width="32%" alt="Nettspend Blender 3D" />
+  <img src="./docs/media/bleood.png" width="32%" alt="Bleood Blender 3D" />
+  <img src="./docs/media/characters.gif" width="32%" alt="Nettspend & Bleood GIF" />
+</p>
+
 ---
 
 ## Быстрый запуск
@@ -91,7 +108,8 @@ cd gta7
 | `Space` | Прыжок / дрифт |
 | `E` | Взаимодействие / вход в здания / сесть в машину |
 | `Q` | Сменить вкус Чапмана |
-| `V` | Вид от 1-го / 3-го лица |
+| `V` | Вид от 1-го / 3-го лица пешком · **6 камер** в тачке |
+| `O` / `F2` | Свободная камера (Фрикам) |
 | `M` | Достать / убрать 3D-телефон |
 | `Tab` | Колесо оружия и предметов (12 слотов) |
 | `I` | Рюкзак и Крафт (SVG-превью, рецепты) |
