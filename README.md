@@ -4,9 +4,9 @@
 
 **Браузерная 3D-песочница в одном HTML-файле на Three.js — Сундучок, Айдын, Astana Polytechnic, Maybach GLS 600 на гидравлике, 3D-смартфон с TuneCloud & Synapane, альтушки, перестрелки и 154 BPM трейлер.**
 
-[![Играть](https://img.shields.io/badge/▶%20ИГРАТЬ-Astana%202.2.html-a855f7?style=for-the-badge)](./Astana%202.2.html)
+[![Играть](https://img.shields.io/badge/▶%20ИГРАТЬ-index.html-a855f7?style=for-the-badge)](./index.html)
 [![Трейлер](https://img.shields.io/badge/🎬%20ТРЕЙЛЕР-1920×1080%203D-ec4899?style=for-the-badge)](./trailer.html)
-[![Three.js](https://img.shields.io/badge/Engine-Three.js%20WebGL-0ea5e9?style=for-the-badge)](./Astana%202.2.html)
+[![Three.js](https://img.shields.io/badge/Engine-Three.js%20WebGL-0ea5e9?style=for-the-badge)](./index.html)
 [![No Build](https://img.shields.io/badge/Build-Zero%20Install-22c55e?style=for-the-badge)](#быстрый-запуск)
 
 </div>
@@ -22,7 +22,7 @@ git clone https://github.com/skippingclass/gta7.git
 cd gta7
 ```
 
-- Открой **`Astana 2.2.html`** в Chrome / Edge / Firefox — игра стартует мгновенно.
+- Открой **`index.html`** в Chrome / Edge / Firefox — игра стартует мгновенно.
 - Открой **`trailer.html`** — 50-секундный **реальный 3D WebGL трейлер v2** (`1920×1080`, `154 BPM`, фонк на Web Audio, `30` шотов и цитаты промптов из чата).
 
 ---
@@ -108,7 +108,7 @@ cd gta7
 
 ```text
 gta7/
-├── Astana 2.2.html   # Вся игра (Three.js + модели + логика + звук + UI)
+├── index.html   # Вся игра (Three.js + модели + логика + звук + UI)
 ├── trailer.html      # Реальный 3D WebGL трейлер v2 (1920×1080, 30 шотов, 154 BPM)
 └── README.md
 ```
