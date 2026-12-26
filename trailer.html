@@ -7,8 +7,8 @@
 <style>
   *{box-sizing:border-box;margin:0;padding:0;user-select:none}
   html,body{width:100%;height:100%;background:#000;color:#fff;overflow:hidden;font-family:"Impact","Arial Black","Inter",sans-serif}
-  #wrap{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:#000}
-  #stage{position:relative;width:1920px;height:1080px;overflow:hidden;background:#05060b;transform-origin:center center}
+  #wrap{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:#000;overflow:hidden}
+  #stage{position:relative;flex:0 0 1920px;width:1920px;height:1080px;overflow:hidden;background:#05060b;transform-origin:center center}
   #gl{position:absolute;inset:0;width:1920px;height:1080px;display:block;z-index:1;transform-origin:center center}
   #purple-vig{position:absolute;inset:0;z-index:6;pointer-events:none;opacity:0;background:radial-gradient(ellipse at center,rgba(168,85,247,.06) 24%,rgba(126,34,206,.78) 100%)}
   #combo-vig{position:absolute;inset:0;z-index:7;pointer-events:none;opacity:0;box-shadow:inset 0 0 150px rgba(236,72,153,.9),inset 0 0 260px rgba(56,189,248,.65)}
@@ -26,26 +26,26 @@
   @keyframes blk{0%,49%{opacity:1}50%,100%{opacity:.15}}
 
   /* Real Chat Prompt Meme Bubble! */
-  #prompt-pop{position:absolute;top:128px;left:46px;z-index:26;max-width:740px;display:none;align-items:flex-start;gap:14px;padding:14px 20px;border-radius:20px;background:rgba(14,17,28,.92);border:2px solid rgba(168,85,247,.75);box-shadow:0 16px 46px rgba(0,0,0,.78),0 0 28px rgba(168,85,247,.32);font-family:"Inter","Segoe UI",sans-serif;transform-origin:left center}
-  #prompt-pop .av{width:46px;height:46px;border-radius:14px;background:linear-gradient(135deg,#ec4899,#8b5cf6);display:grid;place-items:center;font-size:22px;flex-shrink:0;font-weight:900}
+  #prompt-pop{position:absolute;top:128px;left:46px;z-index:26;max-width:680px;display:none;align-items:flex-start;gap:14px;padding:13px 20px;border-radius:20px;background:rgba(14,17,28,.92);border:2px solid rgba(168,85,247,.75);box-shadow:0 16px 46px rgba(0,0,0,.78),0 0 28px rgba(168,85,247,.32);font-family:"Inter","Segoe UI",sans-serif;transform-origin:left center}
+  #prompt-pop .av{width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,#ec4899,#8b5cf6);display:grid;place-items:center;font-size:21px;flex-shrink:0;font-weight:900}
   #prompt-pop .pm-meta{font-size:12px;font-weight:900;letter-spacing:2px;color:#c084fc;text-transform:uppercase;margin-bottom:3px}
-  #prompt-pop .pm-txt{font-size:22px;font-weight:800;line-height:1.22;color:#f8fafc}
+  #prompt-pop .pm-txt{font-size:20px;font-weight:800;line-height:1.22;color:#f8fafc}
 
-  #caption-wrap{position:absolute;inset:0;z-index:22;pointer-events:none;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:96px}
-  #big-cap{font-size:108px;line-height:.92;letter-spacing:5px;text-transform:uppercase;text-align:center;color:#fff;text-shadow:-6px 0 rgba(0,255,255,.85),6px 0 rgba(255,0,180,.85),0 10px 44px rgba(0,0,0,.95)}
-  #sub-cap{margin-top:10px;padding:8px 24px;border-radius:999px;background:rgba(0,0,0,.82);border:2px solid rgba(255,255,255,.5);font-family:"Inter","Segoe UI",sans-serif;font-size:24px;font-weight:900;letter-spacing:2.5px;color:#fef08a;text-transform:uppercase}
+  #caption-wrap{position:absolute;inset:0;z-index:22;pointer-events:none;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:84px}
+  #big-cap{font-size:96px;line-height:.95;letter-spacing:4px;text-transform:uppercase;text-align:center;color:#fff;white-space:nowrap;text-shadow:-5px 0 rgba(0,255,255,.85),5px 0 rgba(255,0,180,.85),0 10px 44px rgba(0,0,0,.95)}
+  #sub-cap{margin-top:10px;padding:8px 24px;border-radius:999px;background:rgba(0,0,0,.82);border:2px solid rgba(255,255,255,.5);font-family:"Inter","Segoe UI",sans-serif;font-size:23px;font-weight:900;letter-spacing:2.4px;color:#fef08a;text-transform:uppercase;white-space:nowrap}
   #center-slam{position:absolute;inset:0;z-index:24;pointer-events:none;display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0}
-  #center-slam .mega{font-size:210px;letter-spacing:14px;line-height:.9;background:linear-gradient(180deg,#fff 0%,#e2e8f0 42%,#64748b 54%,#f8fafc 72%,#94a3b8 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(-8px 0 rgba(0,255,255,.65)) drop-shadow(8px 0 rgba(255,0,140,.65)) drop-shadow(0 18px 60px rgba(0,0,0,.95))}
-  #center-slam .tag{margin-top:20px;padding:10px 32px;background:#facc15;color:#0a0b10;font-family:"Inter",sans-serif;font-size:30px;font-weight:950;letter-spacing:7px;transform:rotate(-2deg);box-shadow:0 14px 40px rgba(0,0,0,.75)}
+  #center-slam .mega{font-size:200px;letter-spacing:14px;line-height:.9;background:linear-gradient(180deg,#fff 0%,#e2e8f0 42%,#64748b 54%,#f8fafc 72%,#94a3b8 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(-8px 0 rgba(0,255,255,.65)) drop-shadow(8px 0 rgba(255,0,140,.65)) drop-shadow(0 18px 60px rgba(0,0,0,.95))}
+  #center-slam .tag{margin-top:18px;padding:10px 32px;background:#facc15;color:#0a0b10;font-family:"Inter",sans-serif;font-size:28px;font-weight:950;letter-spacing:6px;transform:rotate(-2deg);box-shadow:0 14px 40px rgba(0,0,0,.75)}
   #stickers{position:absolute;inset:0;z-index:21;pointer-events:none;overflow:hidden}
-  .stk{position:absolute;padding:9px 20px;border-radius:12px;font-family:"Inter","Segoe UI",sans-serif;font-size:26px;font-weight:950;letter-spacing:1.8px;text-transform:uppercase;box-shadow:0 12px 30px rgba(0,0,0,.75);border:3px solid #fff;white-space:nowrap}
+  .stk{position:absolute;padding:9px 20px;border-radius:12px;font-family:"Inter","Segoe UI",sans-serif;font-size:25px;font-weight:950;letter-spacing:1.8px;text-transform:uppercase;box-shadow:0 12px 30px rgba(0,0,0,.75);border:3px solid #fff;white-space:nowrap}
   #stars{position:absolute;top:128px;right:48px;z-index:23;display:none;gap:12px;font-size:64px;filter:drop-shadow(0 0 22px #facc15)}
   #stars span{color:#334155}#stars span.on{color:#facc15}
-  #rizz-hud{position:absolute;top:138px;right:46px;z-index:23;display:none;flex-direction:column;gap:8px;width:480px;padding:16px 22px;border-radius:18px;background:rgba(28,12,38,.9);border:2.5px solid #f472b6;box-shadow:0 0 42px rgba(236,72,153,.55);font-family:"Inter","Segoe UI",sans-serif}
+  #rizz-hud{position:absolute;top:132px;right:46px;z-index:23;display:none;flex-direction:column;gap:8px;width:440px;padding:16px 22px;border-radius:18px;background:rgba(28,12,38,.92);border:2.5px solid #f472b6;box-shadow:0 0 42px rgba(236,72,153,.55);font-family:"Inter","Segoe UI",sans-serif}
   #rizz-hud .rh{display:flex;justify-content:space-between;font-size:20px;font-weight:950;color:#fbcfe8;letter-spacing:1.5px}
   #rizz-hud .rt{height:18px;border-radius:99px;background:rgba(255,255,255,.16);overflow:hidden}
   #rizz-hud .rf{height:100%;width:0%;background:linear-gradient(90deg,#ec4899,#f43f5e,#facc15);box-shadow:0 0 20px #ec4899}
-  #inv-badge{position:absolute;top:130px;right:46px;z-index:25;display:none;padding:18px 22px;border-radius:20px;background:rgba(12,17,30,.94);border:2px solid #a855f7;box-shadow:0 18px 50px rgba(0,0,0,.8);font-family:"Inter",sans-serif;width:420px}
+  #inv-badge{position:absolute;top:128px;right:46px;z-index:25;display:none;padding:18px 22px;border-radius:20px;background:rgba(12,17,30,.94);border:2px solid #a855f7;box-shadow:0 18px 50px rgba(0,0,0,.8);font-family:"Inter",sans-serif;width:480px}
   #inv-badge .ib-t{font-size:18px;font-weight:900;color:#f8fafc;margin-bottom:10px}
   #inv-badge .ib-row{display:flex;gap:8px;flex-wrap:wrap}
   #inv-badge .ib-pill{padding:6px 11px;border-radius:999px;background:rgba(255,255,255,.1);font-size:14px;font-weight:800}
@@ -4000,20 +4000,23 @@ function buildArsenalAndCup(s){let gunGrp=ft(s),gDraco=ft(gunGrp),gGlock=ft(gunG
   scene.fog = new Tt.FogExp2(0x080c18, 0.015);
   const cam = new Tt.PerspectiveCamera(58, 1920/1080, 0.04, 280);
 
-  const hemi = new Tt.HemisphereLight(0xb8c6ff, 0x1e1b2e, 1.4);
-  const keyL = new Tt.DirectionalLight(0xfff1d6, 2.15); keyL.position.set(10, 20, 12); keyL.castShadow = true;
-  const rimA = new Tt.PointLight(0xa855f7, 42, 46); rimA.position.set(-10, 6, 8);
-  const rimB = new Tt.PointLight(0x22d3ee, 38, 46); rimB.position.set(10, 5, -8);
-  const gunL = new Tt.PointLight(0xff8800, 0, 15);
-  const copRed = new Tt.PointLight(0xff2233, 0, 34);
-  const copBlu = new Tt.PointLight(0x2266ff, 0, 34);
-  scene.add(hemi, keyL, rimA, rimB, gunL, copRed, copBlu);
+  const hemi = new Tt.HemisphereLight(0xc7d2fe, 0x26223a, 1.55);
+  const keyL = new Tt.DirectionalLight(0xfff4df, 2.2); keyL.position.set(10, 20, 12); keyL.castShadow = true;
+  const frontKey = new Tt.DirectionalLight(0xf1f5f9, 1.35); frontKey.position.set(2, 6, 16);
+  const rimA = new Tt.PointLight(0xa855f7, 46, 52); rimA.position.set(-10, 6, 8);
+  const rimB = new Tt.PointLight(0x22d3ee, 42, 52); rimB.position.set(10, 5, -8);
+  const pedGlow = new Tt.PointLight(0xffffff, 0, 14); pedGlow.position.set(0, 2.0, 3.2);
+  const gunL = new Tt.PointLight(0xff8800, 0, 16);
+  const copRed = new Tt.PointLight(0xff2233, 0, 36);
+  const copBlu = new Tt.PointLight(0x2266ff, 0, 36);
+  scene.add(hemi, keyL, frontKey, rimA, rimB, pedGlow, gunL, copRed, copBlu);
 
   const gnd = new Tt.Mesh(new Tt.PlaneGeometry(260, 260), new Tt.MeshStandardMaterial({color:0x141824, roughness:0.42, metalness:0.25}));
   gnd.rotation.x = -Math.PI/2; gnd.receiveShadow = true; scene.add(gnd);
+  const grpRoad = ft(scene);
   const road = new Tt.Mesh(new Tt.PlaneGeometry(180, 12), new Tt.MeshStandardMaterial({color:0x1b1f2b, roughness:0.32, metalness:0.3}));
-  road.rotation.x = -Math.PI/2; road.position.y = 0.015; scene.add(road);
-  for(let x=-72;x<=72;x+=6){const ln=new Tt.Mesh(new Tt.PlaneGeometry(3,0.22),new Tt.MeshBasicMaterial({color:0xfacc15}));ln.rotation.x=-Math.PI/2;ln.position.set(x,0.025,0);scene.add(ln);}
+  road.rotation.x = -Math.PI/2; road.position.y = 0.015; grpRoad.add(road);
+  for(let x=-72;x<=72;x+=6){const ln=new Tt.Mesh(new Tt.PlaneGeometry(3,0.22),new Tt.MeshBasicMaterial({color:0xfacc15}));ln.rotation.x=-Math.PI/2;ln.position.set(x,0.025,0);grpRoad.add(ln);}
   for(let i=0;i<26;i++){
     const a=i/26*Math.PI*2,r=56+(i%3)*12,h=15+(i*11%26);
     const b=new Tt.Mesh(new Tt.BoxGeometry(6+(i%4)*2,h,6+(i%3)*2),new Tt.MeshStandardMaterial({color:0x0f1526,roughness:0.6}));
@@ -4039,9 +4042,9 @@ function buildArsenalAndCup(s){let gunGrp=ft(s),gDraco=ft(gunGrp),gGlock=ft(gunG
 
   // Sunduchok (centered, facing +Z!)
   const grpSun = ft(scene); const sunRot=ft(grpSun); sunRot.rotation.y=Math.PI; SunduchokShop(ft(sunRot,34,0,-10.96));
-  grpSun.add(new Tt.PointLight(0xffdd88,28,20).translateY(3.4).translateZ(5.2));
+  grpSun.add(new Tt.PointLight(0xffdd88,30,24).translateY(3.6).translateZ(5.5));
   const chapGrp=ft(grpSun);
-  CH.forEach((c,i)=>{const st=ft(chapGrp);const bd=new Tt.Mesh(new Tt.CylinderGeometry(0.06,0.06,0.9,14),new Tt.MeshStandardMaterial({color:c[4],roughness:0.45}));const tp=new Tt.Mesh(new Tt.CylinderGeometry(0.061,0.061,0.24,14),new Tt.MeshStandardMaterial({color:c[5],roughness:0.6}));tp.position.y=0.34;st.add(bd,tp);st.position.set((i-2)*0.85,2.5,5.2);st.rotation.z=0.35;});
+  CH.forEach((c,i)=>{const st=ft(chapGrp);const bd=new Tt.Mesh(new Tt.CylinderGeometry(0.055,0.055,0.75,14),new Tt.MeshStandardMaterial({color:c[4],roughness:0.42}));const tp=new Tt.Mesh(new Tt.CylinderGeometry(0.056,0.056,0.2,14),new Tt.MeshStandardMaterial({color:c[5],roughness:0.55}));tp.position.y=0.28;st.add(bd,tp);st.position.set((i-2)*1.55,4.75,2.2);st.rotation.z=0.35;});
 
   // NEW: AidynShop (exact photo facade, centered, facing +Z!)
   const grpAid = ft(scene); const aidRot=ft(grpAid); aidRot.rotation.y=Math.PI; AidynShop(ft(aidRot,19.5,0,-11.2));
@@ -4060,7 +4063,7 @@ function buildArsenalAndCup(s){let gunGrp=ft(s),gDraco=ft(gunGrp),gGlock=ft(gunG
   const pod2=new Tt.Mesh(new Tt.BoxGeometry(0.1,0.22,0.06),podM); pod2.position.set(1.05,1.38,0.48);
   const altRing=new Tt.Mesh(new Tt.TorusGeometry(2.6,0.06,12,48),new Tt.MeshBasicMaterial({color:0xec4899})); altRing.rotation.x=Math.PI/2; altRing.position.y=0.1;
   grpAlt.add(alt1,alt2,pod1,pod2,altRing,new Tt.PointLight(0xec4899,32,18).translateY(2.8).translateZ(3.5));
-  const puffs=Array.from({length:20},(_,i)=>{const m=new Tt.Mesh(new Tt.SphereGeometry(0.18+(i%3)*0.08,10,10),new Tt.MeshBasicMaterial({color:0xfdf2f8,transparent:true,opacity:0.65}));grpAlt.add(m);return{m,ph:i/20,sd:i%2===0?-1:1};});
+  const puffs=Array.from({length:18},(_,i)=>{const m=new Tt.Mesh(new Tt.SphereGeometry(0.1+((i%3)*0.035),10,10),new Tt.MeshBasicMaterial({color:0xfdf2f8,transparent:true,opacity:0.32}));grpAlt.add(m);return{m,ph:i/18,sd:i%2===0?-1:1};});
   const hearts3D=Array.from({length:12},(_,i)=>{const m=new Tt.Mesh(new Tt.OctahedronGeometry(0.22,0),new Tt.MeshBasicMaterial({color:0xf43f5e}));m.scale.set(1,1.25,0.55);grpAlt.add(m);return{m,a:i/12*Math.PI*2,r:2.8+(i%2)*0.9,y:1.2+(i%3)*0.9};});
 
   // Polytech Exterior (NS)
@@ -4081,8 +4084,8 @@ function buildArsenalAndCup(s){let gunGrp=ft(s),gDraco=ft(gunGrp),gGlock=ft(gunG
   const cars = buildDriveCars(grpCars);
   function setBeamOp(car,op){if(!car.hBm)return;if(car.hBm.children)car.hBm.children.forEach(m=>m.material&&(m.material.opacity=op));else if(car.hBm.isMaterial)car.hBm.opacity=op;else if(car.hBm.material)car.hBm.material.opacity=op;}
   function layoutCarsRow(){
-    const pos=[[-15,0,-4],[-10,0,-2],[-5,0,0],[0,0,1.2],[5,0,0],[10,0,-2],[15,0,-4]];
-    cars.forEach((c,i)=>{c.g.visible=true;c.g.position.set(pos[i][0],0,pos[i][2]);c.g.rotation.set(0,i<3?0.26:i>3?-0.26:0,0);setBeamOp(c,0.22);if(c.uGlow)c.uGlow.material.opacity=0.55;});
+    const pos=[[-12.6,0,-2.8],[-8.4,0,-1.8],[-4.2,0,-0.8],[0,0,-0.2],[4.2,0,-0.8],[8.4,0,-1.8],[12.6,0,-2.8]];
+    cars.forEach((c,i)=>{c.g.visible=true;c.g.position.set(pos[i][0],0,pos[i][2]);c.g.rotation.set(0,i<3?0.28:i>3?-0.28:0,0);setBeamOp(c,0.22);if(c.uGlow)c.uGlow.material.opacity=0.55;});
   }
 
   // Police Cruiser + 2 Cops
@@ -4090,8 +4093,9 @@ function buildArsenalAndCup(s){let gunGrp=ft(s),gDraco=ft(gunGrp),gGlock=ft(gunG
 
   // Real 3D Titanium Phone
   const grpPhone = ft(scene);
-  const phMock={time:0,money:350,score:120,rep:18,hp:100,stars:0,copsOn:true,snowOn:true,radioIdx:4,txLog:[{t:"Айдын: Хеннесси",v:"−550 ₸"},{t:"Плаг: Трава",v:"−300 ₸"}],phoneUI:{getTrack:()=>({title:"аутизм",artist:"cardinparis",album:"AUTISM"})},setRadio(){},toggleCops(){}};
-  const phone3D = buildPhone3D(grpPhone, phMock); phone3D.show(true); phone3D.setView && phone3D.setView("music");
+  const phMock={time:0,money:350,score:120,rep:18,hp:100,stars:0,copsOn:true,snowOn:true,tpView:false,sfxMuted:false,dayMode:0,tod:0,chapman:1,vapeBuddy:null,quest:null,altQuest:null,radioIdx:4,p:{x:-44,y:1.79,z:54},driveCars:[],people:[],txLog:[{t:"Айдын: Хеннесси",v:"−550 ₸"},{t:"Плаг: Трава",v:"−300 ₸"}],phoneUI:{getTrack:()=>({title:"аутизм",artist:"cardinparis",album:"AUTISM"})},setRadio(){},toggleCops(){},say(){}};
+  const phone3D = buildPhone3D(grpPhone, phMock); phone3D.show(true); phone3D.setView && phone3D.setView("tunecloud");
+  let curPhView = "tunecloud";
 
   // Real 3D Weapons + Double Cup + Hennessy/Dom Pérignon + Backwoods/Herb/Spliff/Perc/Xan!
   const grpArm = ft(scene);
@@ -4105,12 +4109,12 @@ function buildArsenalAndCup(s){let gunGrp=ft(s),gDraco=ft(gunGrp),gGlock=ft(gunG
   const ccx=cashCv.getContext("2d");ccx.fillStyle="#168665";ccx.fillRect(0,0,240,120);ccx.strokeStyle="#bbf7d0";ccx.lineWidth=8;ccx.strokeRect(8,8,224,104);ccx.fillStyle="#fff";ccx.font="900 58px Arial";ccx.textAlign="center";ccx.textBaseline="middle";ccx.fillText("50 ₸",120,62);
   const cashTex=new Tt.CanvasTexture(cashCv);cashTex.colorSpace=Tt.SRGBColorSpace;
   const cashMat=new Tt.MeshBasicMaterial({map:cashTex,side:Tt.DoubleSide});
-  const bills=Array.from({length:36},()=>{const m=new Tt.Mesh(new Tt.PlaneGeometry(0.65,0.32),cashMat);grpFx3.add(m);return{m,vx:0,vy:0,vz:0,act:false};});
+  const bills=Array.from({length:30},()=>{const m=new Tt.Mesh(new Tt.PlaneGeometry(0.46,0.23),cashMat);grpFx3.add(m);return{m,vx:0,vy:0,vz:0,act:false};});
   const bMats=[0xdc2626,0x991b1b,0xef4444].map(c=>new Tt.MeshBasicMaterial({color:c}));
-  const bloodV=Array.from({length:60},(_,i)=>{const m=new Tt.Mesh(new Tt.BoxGeometry(0.14,0.14,0.14),bMats[i%3]);grpFx3.add(m);return{m,vx:0,vy:0,vz:0,act:false};});
+  const bloodV=Array.from({length:48},(_,i)=>{const m=new Tt.Mesh(new Tt.BoxGeometry(0.11,0.11,0.11),bMats[i%3]);grpFx3.add(m);return{m,vx:0,vy:0,vz:0,act:false};});
   function triggerExplosion(ox,oy,oz){
-    bills.forEach(b=>{const a=Math.random()*6.28,sp=2.5+Math.random()*6;b.m.position.set(ox,oy,oz);b.vx=Math.cos(a)*sp;b.vy=3+Math.random()*6;b.vz=Math.sin(a)*sp;b.act=true;b.m.visible=true;});
-    bloodV.forEach(b=>{const a=Math.random()*6.28,sp=3+Math.random()*8;b.m.position.set(ox,oy,oz);b.vx=Math.cos(a)*sp;b.vy=2+Math.random()*7;b.vz=Math.sin(a)*sp;b.act=true;b.m.visible=true;});
+    bills.forEach((b,i)=>{const side=i%2?1:-1;const a=Math.random()*6.28,sp=2.4+Math.random()*4.2;b.m.position.set(ox+side*(0.85+Math.random()*0.65),oy+0.35+(Math.random()-0.5)*0.5,oz);b.vx=side*Math.abs(Math.cos(a)*sp);b.vy=1.6+Math.random()*3.8;b.vz=Math.sin(a)*sp*0.6;b.act=true;b.m.visible=true;});
+    bloodV.forEach(b=>{const a=Math.random()*6.28,sp=2.2+Math.random()*5.5;b.m.position.set(ox,oy-0.1,oz);b.vx=Math.cos(a)*sp;b.vy=1.0+Math.random()*4.4;b.vz=Math.sin(a)*sp;b.act=true;b.m.visible=true;});
   }
 
   function resetAllModels(){
@@ -4120,15 +4124,19 @@ function buildArsenalAndCup(s){let gunGrp=ft(s),gDraco=ft(gunGrp),gGlock=ft(gunG
     cars.forEach(c=>{c.g.position.set(0,0,0);c.g.rotation.set(0,0,0);setBeamOp(c,0);if(c.uGlow)c.uGlow.material.opacity=0;});
     pol.g.position.set(0,0,0); pol.g.rotation.set(0,0,0); pol.g.visible=false;
     pol.cops && pol.cops.forEach(cp=>{cp.g.visible=false;cp.g.position.set(0,0,0);cp.g.rotation.set(0,0,0);});
-    arm.gunGrp.position.set(0,1.55,0); arm.gunGrp.rotation.set(0,0,0);
+    arm.gunGrp.position.set(0,1.55,0); arm.gunGrp.rotation.set(0,0,0); arm.gunGrp.scale.setScalar(5.8);
     arm.gDbl.position.set(0,0,0); arm.gDbl.rotation.set(0,0,0);
     arm.gBot.position.set(0,0,0); arm.gBot.rotation.set(0,0,0);
+    arm.gDraco.visible=false; arm.gGlock.visible=false; arm.gArp.visible=false; arm.gKnife.visible=false;
     arm.gCup.visible=false; arm.gDbl.visible=false; arm.gBot.visible=false; arm.gStream.visible=false;
     arm.gElite.visible=false; arm.gBW.visible=false; arm.gLeaf.visible=false; arm.gHerb.visible=false;
     arm.gSpliff.visible=false; arm.gPerc.visible=false; arm.gXan.visible=false;
-    arm.gLeaf.scale.set(1,1,1); arm.gPerc.rotation.set(0,0,0); arm.gXan.rotation.set(0,0,0);
+    arm.gBW.scale.set(1,1,1); arm.gLeaf.scale.set(1,1,1); arm.gPerc.rotation.set(0,0,0); arm.gXan.rotation.set(0,0,0);
+    arm.gElite.scale.set(1,1,1); arm.gElite.rotation.set(0,0,0);
     arm.mFlash.visible=false; arm.mFlash.position.set(0,0,0); arm.lLine.visible=false; arm.lDot.visible=false;
     phone3D.root.position.set(0,1.5,0); phone3D.root.rotation.set(0,0,0); phone3D.root.scale.setScalar(4.0);
+    pedGlow.intensity=0; pedGlow.position.set(0,2.0,3.2); pedGlow.color.setHex(0xffffff);
+    cSlam.style.justifyContent="center"; cSlam.style.paddingBottom="0px";
     plugObj.position.set(0,0,0); plugObj.rotation.set(0,0.35,0);
     alt1.position.set(-1.35,0,0); alt1.rotation.set(0,0.28,0); alt2.position.set(1.35,0,0); alt2.rotation.set(0,-0.28,0);
     bills.forEach(b=>{b.act=false;b.m.visible=false;b.m.position.set(0,-10,0);});
@@ -4138,7 +4146,7 @@ function buildArsenalAndCup(s){let gunGrp=ft(s),gDraco=ft(gunGrp),gGlock=ft(gunG
   }
 
   function hideAllGroups(){
-    [grpChars,grpSun,grpAid,grpPlug,grpAlt,grpPoly,grpPolyIn,grpRooms,grpCars,grpPol,grpPhone,grpArm,grpFx3].forEach(g=>g.visible=false);
+    [grpRoad,grpChars,grpSun,grpAid,grpPlug,grpAlt,grpPoly,grpPolyIn,grpRooms,grpCars,grpPol,grpPhone,grpArm,grpFx3].forEach(g=>g.visible=false);
     cDef.g.visible=false; cNett.g.visible=false; cBleood.g.visible=false;
     cars.forEach(c=>c.g.visible=false);
   }
@@ -4146,7 +4154,7 @@ function buildArsenalAndCup(s){let gunGrp=ft(s),gDraco=ft(gunGrp),gGlock=ft(gunG
   // 30 HYPER-FAST ADHD SHOTS + REAL CHAT PROMPTS!
   const SHOTS = [
     {a:0.0,  b:1.5,  cap:"ОЧНИСЬ", sub:"ЭТО НЕ GTA 6", col:"#22d3ee", pr:"«добавь в гта 7 всё чтобы настоящая гта 7 была»"},
-    {a:1.5,  b:3.2,  cap:"GTA VII • АСТАНА 2.2", sub:"РЕАЛЬНЫЕ 3D-МОДЕЛИ • 30 ШОТОВ", col:"#a855f7", pr:"«сделай нормальный трейлер с три джсом и более сдвгшным его»"},
+    {a:1.5,  b:3.2,  cap:"", sub:"РЕАЛЬНЫЕ 3D-МОДЕЛИ • 30 ШОТОВ", col:"#a855f7", pr:"«сделай нормальный трейлер с три джсом и более сдвгшным его»"},
     {a:3.2,  b:4.5,  cap:"АСТАНЧАНИН", sub:"1-Е ЛИЦО ПО УМОЛЧАНИЮ • V — 3-Е", col:"#38bdf8", pr:"«убери третье лицо по дефолту»"},
     {a:4.5,  b:5.9,  cap:"NETTSPEND", sub:"MOWALOLA • ALICE • RICK OWENS BOLAN", col:"#fde047", pr:"«а на неттспенда такой фит»"},
     {a:5.9,  b:7.3,  cap:"BLEOOD", sub:"ВЫСОКИЙ • ХУДОЙ • DIOR HEDI SLIMANE", col:"#ef4444", pr:"«сделай блеоода еще худее и выше надень диор эди слиман»"},
@@ -4156,8 +4164,8 @@ function buildArsenalAndCup(s){let gunGrp=ft(s),gDraco=ft(gunGrp),gGlock=ft(gunG
     {a:12.4, b:13.8, cap:"ПЛАГ У СТО", sub:"МАЯК 14 М • ТРАВА • ПЕРКОСЕТ • ЗАН", col:"#a855f7", pr:"«я не могу плага найти поставь его афк в парке возле сто»"},
     {a:13.8, b:15.3, cap:"ASTANA POLYTECHNIC", sub:"В ШАРАГУ НА MAYBACH • ВЛАДИСЛАВ", col:"#38bdf8", pr:"«добавь чтобы в политех можно было зайти»"},
     {a:15.3, b:17.0, cap:"ХОЛЛ 46×42 • 16 НПС", sub:"ТУРНИКЕТЫ • БУФЕТ • ПК-КЛАСС", col:"#22d3ee", pr:"«сделай его побольше и люднее и чтобы там тоже пострелять»"},
-    {a:17.0, b:18.6, cap:"КАБ. 204 C++ • 20 ЧЕЛ + ПРЕПОД", sub:"«SEGFAULT • СТИПУХИ НЕТ»", col:"#4ade80", pr:"«добавь по 20 челов и препода в каждый кабинет!»"},
-    {a:18.6, b:20.2, cap:"КАБ. 312 ФИЗРА • СПОРТЗАЛ", sub:"БАСКЕТБОЛЬНЫЕ КОЛЬЦА • «СМЕНКА ГДЕ?!»", col:"#fb923c", pr:"«рофлы в политехе чтобы в кабинеты разные заходить»"},
+    {a:17.0, b:18.6, cap:"КАБ. 204 • C++", sub:"20 СТУДЕНТОВ + ПРЕПОД • «SEGFAULT • СТИПУХИ НЕТ»", col:"#4ade80", pr:"«добавь по 20 челов и препода в каждый кабинет!»"},
+    {a:18.6, b:20.2, cap:"КАБ. 312 • ФИЗРА", sub:"СПОРТЗАЛ • БАСКЕТБОЛЬНЫЕ КОЛЬЦА • «СМЕНКА ГДЕ?!»", col:"#fb923c", pr:"«рофлы в политехе чтобы в кабинеты разные заходить»"},
     {a:20.2, b:23.0, cap:"POUR UP • DOUBLE CUP", sub:"QUAGEN / ACTAVIS / WOCKHARDT → В SPRITE", col:"#c084fc", pr:"«и чтобы сироп сипать надо в спрайт залить с анимацией»"},
     {a:23.0, b:25.8, cap:"BACKWOODS ROLL → СПЛИФФ", sub:"ЛИСТ → ТРАВА → СКРУТКА → 3 ТЯГИ", col:"#22c55e", pr:"«с анимацией ролишь в беквудсину сочный сплифф кайф»"},
     {a:25.8, b:27.4, cap:"ХЕННЕССИ / ПЕРИНЬОН", sub:"ЗОЛОТОЙ ВАЙБ • +30/+35 HP", col:"#f59e0b", pr:"«хенесси, дом периньён, беквудс»"},
@@ -4167,12 +4175,12 @@ function buildArsenalAndCup(s){let gunGrp=ft(s),gDraco=ft(gunGrp),gGlock=ft(gunG
     {a:30.6, b:31.4, cap:"ГЕЛИК G63 AMG", sub:"01 | 063 AMG • SPACE ДРИФТ", col:"#94a3b8", pr:""},
     {a:31.4, b:32.2, cap:"ПРИОРА & CAMRY 70", sub:"01 | 707 LPR • 01 | 070 KZA", col:"#facc15", pr:""},
     {a:32.2, b:33.5, cap:"MAYBACH S680", sub:"01 | 001 MAY • ДВУХЦВЕТНЫЙ", col:"#e5d7c1", pr:""},
-    {a:33.5, b:35.8, cap:"MAYBACH GLS 600 • ПРЫЖКИ [C]", sub:"01 | 600 GLS • КОРИЧНЕВЫЙ КРОССОВЕР", col:"#d97706", pr:"«добавь майбах кроссовер коричневый чтобы он прыгал»"},
+    {a:33.5, b:35.8, cap:"MAYBACH GLS 600", sub:"01 | 600 GLS • ПРЫЖКИ [C] • КОРИЧНЕВЫЙ КРОССОВЕР", col:"#d97706", pr:"«добавь майбах кроссовер коричневый чтобы он прыгал»"},
     {a:35.8, b:37.6, cap:"КОЛЛИЗИИ ТАЧЕК", sub:"ТАРАН • ОТСКОК • БЕЗ КРАША NaN!", col:"#ef4444", pr:"«добавь коллизию тачек хотябы какую то»"},
     {a:37.6, b:39.6, cap:"3D-ТЕЛЕФОН • TUNECLOUD", sub:"SYNAPANE LOCAL AI • ОБЛОЖКИ", col:"#38bdf8", pr:"«сделай экран мобилы прям в мобиле как в танклауде»"},
     {a:39.6, b:40.7, cap:"DRACO [9] & ARP [-]", sub:"ОГОНЬ СТРОГО ИЗ ДУЛЬНОГО СРЕЗА", col:"#f97316", pr:"«пофикси что огонь из центра пушки»"},
     {a:40.7, b:42.2, cap:"GLOCK 19 SWITCH [0]", sub:"1200 ВЫСТР/МИН • КРАСНЫЙ СВИТЧ • ЛАЗЕР", col:"#22c55e", pr:"«сделай глок автоматическим типо свитч настоящий»"},
-    {a:42.2, b:43.8, cap:"НОЖ [=] • ЛУТ = 50 ₸", sub:"КРОВЬ • ПАНИКА С КД • НЕ В УГЛУ", col:"#ef4444", pr:"«с трупов денег одинаково + схуяли нпс в углу толпятся»"},
+    {a:42.2, b:43.8, cap:"НОЖ [=] • ЛУТ 50 ₸", sub:"КРОВЬ • ПАНИКА С КД • НЕ В УГЛУ", col:"#ef4444", pr:"«с трупов денег одинаково + схуяли нпс в углу толпятся»"},
     {a:43.8, b:46.3, cap:"ТРИПЛ ОВЕРДРАЙВ ×3", sub:"РАДУГА • ИНВЕРТ • FOV ±22° • ПОЛИЦИЯ", col:"#ec4899", pr:"«безумные эффекты если мешать препараты и тд!»"},
     {a:46.3, b:49.5, cap:"", sub:"", col:"#a855f7", pr:"«и еще упомяни там мои промпты в этом чате»"}
   ];
@@ -4184,8 +4192,8 @@ function buildArsenalAndCup(s){let gunGrp=ft(s),gDraco=ft(gunGrp),gGlock=ft(gunG
   const STICKERS = {
     1: [["NO WAY","#ef4444",72,22,8],["REAL 3D","#22d3ee",74,60,-7]],
     4: [["DIOR HEDI","#ef4444",74,24,8]],
-    7: [["ДО 23:00","#3b82f6",72,22,7],["ДҮКЕН","#facc15",75,60,-6]],
-    8: [["14М МАЯК","#a855f7",74,24,9],["ВОЗЛЕ СТО","#22c55e",72,62,-6]],
+    7: [["ДО 23:00","#3b82f6",78,20,7],["ДҮКЕН","#facc15",79,34,-6]],
+    8: [["14М МАЯК","#a855f7",74,22,9],["ВОЗЛЕ СТО","#22c55e",73,36,-6]],
     11: [["20 ЧЕЛ + ПРЕПОД","#4ade80",68,22,7]],
     12: [["СМЕНКА ГДЕ?!","#fb923c",70,22,8]],
     13: [["NO SPRITE = NO SIP","#22c55e",70,24,7]],
@@ -4294,40 +4302,46 @@ function buildArsenalAndCup(s){let gunGrp=ft(s),gDraco=ft(gunGrp),gGlock=ft(gunG
     let baseFov = 58 + beatPulse*6;
 
     if(si===0||si===1){
-      grpCars.visible=true; layoutCarsRow();
-      const ang=(si===0?-0.9+p*1.1:0.2+p*1.4), rad=si===0?24-p*6:18-p*3;
-      cam.position.set(Math.sin(ang)*rad+sx,(si===0?6.5:3.4)+sy,Math.cos(ang)*rad); cam.lookAt(0,1.0,-1.5);
-      if(si===1){ cSlam.style.opacity=1; cSlam.style.transform=`scale(${1.25-0.25*Math.min(1,p*3)})`; }
+      grpRoad.visible=true; grpCars.visible=true; layoutCarsRow();
+      const ang=(si===0?-0.45+p*0.9:-0.25+p*0.5), rad=si===0?25-p*4:23-p*2.5;
+      cam.position.set(Math.sin(ang)*rad+sx,(si===0?6.2:4.6)+sy,Math.cos(ang)*rad); cam.lookAt(0,1.0,-1.0);
+      if(si===1){ cSlam.style.opacity=1; cSlam.style.justifyContent="flex-start"; cSlam.style.paddingTop="170px"; cSlam.style.transform=`scale(${0.92+0.08*(1-Math.min(1,p*3))})`; }
     } else if(si>=2&&si<=4){
       grpChars.visible=true; const ch=si===2?cDef:si===3?cNett:cBleood; ch.g.visible=true;
-      pedRing.material.color.setHex(si===2?0x38bdf8:si===3?0xfacc15:0xef4444);
-      ch.g.rotation.y=(si===3?-0.3:0)+p*Math.PI*2.1;
-      cam.position.set(Math.sin(p*2.6)*0.7+sx,(si===4?1.1+p*0.9:1.42)+sy,si===4?4.4-p*0.7:3.9-p*0.6);
-      cam.lookAt(0,si===4?0.8+p*1.35:si===3?0.9+Math.sin(p*Math.PI)*0.38:1.08,0);
-      baseFov=50+beatPulse*5;
+      const ringCol=si===2?0x38bdf8:si===3?0xfacc15:0xef4444;
+      pedRing.material.color.setHex(ringCol);
+      pedGlow.color.setHex(si===4?0xe2e8f0:ringCol); pedGlow.intensity=si===4?46:26; pedGlow.position.set(0.6,2.1,3.2);
+      ch.g.rotation.y=(si===3?-0.22:0)+(p-0.5)*1.15;
+      cam.position.set(Math.sin((p-0.5)*1.4)*0.6+sx,(si===4?1.35:1.25)+sy,si===4?4.95-p*0.3:4.4-p*0.3);
+      cam.lookAt(0,si===4?1.08:0.92,0);
+      baseFov=50+beatPulse*4;
     } else if(si===5){
-      grpSun.visible=true; chapGrp.children.forEach((st,i)=>{st.rotation.y=t*3+i;st.position.y=2.4+Math.sin(t*5+i)*0.35;});
-      cam.position.set(Math.sin(-0.7+p*1.4)*(12-p*3)+sx,2.8+sy,Math.cos(-0.7+p*1.4)*(12-p*3)+2); cam.lookAt(0,2.1,0.5);
+      grpRoad.visible=true; grpSun.visible=true;
+      chapGrp.children.forEach((st,i)=>{st.rotation.y=t*2.6+i;st.position.y=4.65+Math.sin(t*4+i)*0.22;});
+      const a=-0.35+p*0.7, r=12.6-p*1.8;
+      cam.position.set(Math.sin(a)*r+sx,2.85+sy,Math.cos(a)*r+0.5); cam.lookAt(0,2.25,0);
     } else if(si===6){
       grpAlt.visible=true;
-      alt1.rotation.y=0.35+Math.sin(t*2.2)*0.45; alt2.rotation.y=-0.35+Math.cos(t*2.2)*0.45;
-      puffs.forEach(pf=>{const f=(t*0.85+pf.ph)%1;pf.m.position.set(pf.sd*(1.05+Math.sin(f*6)*0.3),1.48+f*2.2,0.55+f*0.8);pf.m.scale.setScalar(0.55+f*1.6);});
+      alt1.rotation.y=0.35+Math.sin(t*2.2)*0.32; alt2.rotation.y=-0.35+Math.cos(t*2.2)*0.32;
+      puffs.forEach(pf=>{const f=(t*0.85+pf.ph)%1;pf.m.position.set(pf.sd*(1.05+f*0.7+Math.sin(f*6)*0.15),1.62+f*2.2,0.55+f*0.4);pf.m.scale.setScalar(0.55+f*1.1);});
       hearts3D.forEach(ht=>{const a=ht.a+t*1.8;ht.m.position.set(Math.cos(a)*ht.r,ht.y+Math.sin(t*3+ht.a)*0.35,Math.sin(a)*ht.r);ht.m.rotation.y=t*2.5;});
       rizzHud.style.display="flex"; const rp=Math.round(Math.min(100,p*125)); rizzVal.textContent=rp+"%"; rizzBar.style.width=rp+"%";
-      cam.position.set(Math.sin(p*2.6)*1.4+sx,1.85+sy,5.2-p*0.9); cam.lookAt(0,1.35,0);
+      cam.position.set(Math.sin((p-0.5)*1.2)*1.0+sx,1.88+sy,6.8-p*0.8); cam.lookAt(0,1.25,0);
     } else if(si===7){
       // NEW: REAL 3D AIDYN SHOP!
-      grpAid.visible=true;
-      const a=-0.65+p*1.3, r=12.2-p*2.8;
-      cam.position.set(Math.sin(a)*r+sx,2.6+sy,Math.cos(a)*r+1.5); cam.lookAt(0,2.2,0.5);
+      grpRoad.visible=true; grpAid.visible=true;
+      const a=-0.35+p*0.7, r=12.5-p*1.8;
+      cam.position.set(Math.sin(a)*r+sx,2.7+sy,Math.cos(a)*r+0.5); cam.lookAt(0,2.0,0);
     } else if(si===8){
       // NEW: REAL 3D PLUG / DEALER + 14M BEACON!
-      grpPlug.visible=true; plugObj.rotation.y=p*Math.PI*1.6;
-      cam.position.set(Math.sin(p*2.2)*2.2+sx,2.0+sy,6.2-p*1.6); cam.lookAt(0,1.8,0);
+      grpPlug.visible=true; plugObj.rotation.y=(p-0.5)*1.2;
+      pedGlow.color.setHex(0xc084fc); pedGlow.intensity=34; pedGlow.position.set(0.8,2.2,3.4);
+      const a=-0.4+p*0.8;
+      cam.position.set(Math.sin(a)*5.8+sx,2.05+sy,Math.cos(a)*5.8); cam.lookAt(0,1.65,0);
     } else if(si===9){
-      grpPoly.visible=true; grpCars.visible=true;
-      const mb=cars[5]; mb.g.visible=true; mb.g.position.set(-4.5,0,22); mb.g.rotation.y=0.55; setBeamOp(mb,0.4);
-      cam.position.set(Math.sin(-0.55+p*1.1)*32+sx,3.8+p*7.5+sy,34-p*5.5); cam.lookAt(0,5.8+p*2,6);
+      grpRoad.visible=true; grpPoly.visible=true; grpCars.visible=true;
+      const mb=cars[5]; mb.g.visible=true; mb.g.position.set(-8.5,0,27); mb.g.rotation.y=0.72; setBeamOp(mb,0.4);
+      cam.position.set(Math.sin(-0.38+p*0.76)*14+sx,4.2+p*3.2+sy,44-p*4.5); cam.lookAt(0,6.2,6);
     } else if(si===10){
       // NEW: REAL 46x42 POLYTECHNIC ATRIUM INTERIOR!
       grpPolyIn.visible=true;
@@ -4341,7 +4355,7 @@ function buildArsenalAndCup(s){let gunGrp=ft(s),gDraco=ft(gunGrp),gGlock=ft(gunG
     } else if(si===12){
       // NEW: REAL КАБ. 312 GYM (HOOPS + 20 STUDENTS + TEACHER)!
       grpRooms.visible=true; roomsObj[312].g.visible=true;
-      cam.position.set(Math.sin(-0.8+p*1.6)*10.5+sx,3.6+sy,10-p*4); cam.lookAt(0,2.2,-6);
+      cam.position.set(Math.sin(-0.7+p*1.4)*10.0+sx,3.5+sy,10.5-p*3.5); cam.lookAt(0,2.4,-7);
       baseFov=66+beatPulse*4;
     } else if(si===13){
       // REAL 3D SPRITE + QUAGEN -> DOUBLE CUP POUR!
@@ -4350,115 +4364,131 @@ function buildArsenalAndCup(s){let gunGrp=ft(s),gDraco=ft(gunGrp),gGlock=ft(gunG
       arm.botCap.visible=!flow&&p<0.2; arm.stw.visible=p>0.78; arm.gStream.visible=flow;
       arm.mCupCol.color.setHex(0x3a2d4a); arm.mCupLiq.color.setHex(0xff96da); arm.mStream.color.setHex(0xc850ff);
       arm.mDblLiq.color.setRGB((184+(200-184)*mix)/255,(255+(80-255)*mix)/255,(212+(255-212)*mix)/255);
-      arm.gDbl.position.set(0.09,-0.05,0); arm.gDbl.rotation.set(0.14,0,0);
-      arm.gBot.position.set(-0.13+0.132*tilt,0.06+0.145*tilt,0); arm.gBot.rotation.set(0,0,-2.28*tilt+(flow?Math.sin(p*42)*0.06:0));
-      if(flow){const ws=0.85+0.3*Math.sin(p*55);arm.gStream.position.set(0.09,0.08,0);arm.gStream.scale.set(ws,1,ws);}
-      arm.gunGrp.position.set(0,1.55,0); cam.position.set(Math.sin(t*1.5)*0.65+sx,2.15+sy,3.05); cam.lookAt(0.2,1.68,0);
-      purpleVig.style.opacity=mix*0.78;
+      arm.gDbl.position.set(0.08,-0.07,0); arm.gDbl.rotation.set(0.14,0,0);
+      arm.gBot.position.set(-0.14+0.132*tilt,0.05+0.145*tilt,0); arm.gBot.rotation.set(0,0,-2.28*tilt+(flow?Math.sin(p*42)*0.06:0));
+      if(flow){const ws=0.85+0.3*Math.sin(p*55);arm.gStream.position.set(0.08,0.06,0);arm.gStream.scale.set(ws,1,ws);}
+      pedGlow.color.setHex(0xe879f9); pedGlow.intensity=28; pedGlow.position.set(0,2.2,2.8);
+      arm.gunGrp.position.set(0,1.55,0); cam.position.set(Math.sin(t*1.2)*0.4+sx,2.1+sy,4.25); cam.lookAt(0.05,1.72,0);
+      purpleVig.style.opacity=mix*0.72;
     } else if(si===14){
       // NEW: REAL 3D BACKWOODS LEAF -> HERBS -> FAT SPLIFF ROLL!
-      grpArm.visible=true; arm.gunGrp.visible=true; arm.gBW.visible=true;
-      const ph2=p>=0.3&&p<0.72, ph3=p>=0.68;
+      grpArm.visible=true; arm.gunGrp.visible=true; arm.gBW.visible=true; arm.gBW.scale.setScalar(1.45);
+      const ph2=p>=0.28&&p<0.72, ph3=p>=0.68;
       arm.gLeaf.visible=!ph3; arm.gHerb.visible=ph2; arm.gSpliff.visible=ph3;
-      const cr=Math.min(1,Math.max(0,(p-0.52)/0.24));
-      arm.gLeaf.scale.set(1-cr*0.72,1,1); arm.gLeaf.rotation.set(0.35,0,Math.sin(p*18)*0.08);
-      arm.gHerb.position.y=Math.max(0,(1-Math.min(1,(p-0.3)/0.25))*0.12);
-      arm.gSpliff.scale.setScalar(1.05); arm.gSpliff.rotation.set(0,Math.sin(p*12)*0.22,p*10);
-      arm.gunGrp.position.set(0,1.55,0); cam.position.set(sx,2.15+sy,2.95); cam.lookAt(0,1.55,0);
-      if(ph3){ canvas.style.filter="saturate(1.7) hue-rotate("+Math.round(Math.sin(t*2)*24)+"deg)"; }
+      const cr=Math.min(1,Math.max(0,(p-0.5)/0.22));
+      arm.gLeaf.scale.set(1-cr*0.72,1,1); arm.gLeaf.rotation.set(0.28,0.3,Math.sin(p*16)*0.06);
+      arm.gHerb.position.y=Math.max(0,(1-Math.min(1,(p-0.28)/0.25))*0.1);
+      arm.gSpliff.scale.setScalar(1.18); arm.gSpliff.rotation.set(0.25,0.65+Math.sin(p*8)*0.3,0.45);
+      pedGlow.color.setHex(ph3?0x4ade80:0xfde68a); pedGlow.intensity=34; pedGlow.position.set(0.5,2.5,2.6);
+      arm.gunGrp.position.set(0,1.55,0); cam.position.set(0.6+sx,2.52+sy,2.65); cam.lookAt(0,1.52,0);
+      if(ph3){ canvas.style.filter="saturate(1.55) hue-rotate("+Math.round(Math.sin(t*2)*20)+"deg)"; }
     } else if(si===15){
       // NEW: REAL 3D HENNESSY & DOM PÉRIGNON!
-      grpArm.visible=true; arm.gunGrp.visible=true; arm.gCup.visible=true; arm.gElite.visible=true;
+      grpArm.visible=true; arm.gunGrp.visible=true; arm.gCup.visible=true; arm.gElite.visible=true; arm.gElite.scale.setScalar(1.15);
       const ek=p<0.5?0:1; arm.mElGlass.color.setHex(ek===0?7882760:1192488); arm.mElLbl.color.setHex(ek===0?16244130:16771740);
-      arm.gunGrp.position.set(0,1.55,0); arm.gunGrp.rotation.set(0,t*2.4,0);
-      cam.position.set(sx,1.95+sy,2.7); cam.lookAt(0,1.65,0);
+      pedGlow.color.setHex(0xfde68a); pedGlow.intensity=38; pedGlow.position.set(0.6,2.1,2.8);
+      arm.gunGrp.position.set(0,1.55,0); arm.gunGrp.rotation.set(0,0.2+Math.sin(t*2)*0.45,0);
+      cam.position.set(sx,1.9+sy,3.05); cam.lookAt(0,1.62,0);
     } else if(si===16){
       // NEW: REAL 3D PERCOCET & XAN + BACKPACK SVG BADGE!
-      grpArm.visible=true; arm.gunGrp.visible=true; arm.gBW.visible=true;
+      grpArm.visible=true; arm.gunGrp.visible=true; arm.gBW.visible=true; arm.gBW.scale.setScalar(1.65);
       arm.gPerc.visible=p<0.5; arm.gXan.visible=p>=0.5;
-      arm.gPerc.rotation.set(0.5,t*3.2,0); arm.gXan.rotation.set(0.4,t*3.2,0);
-      arm.gunGrp.position.set(0,1.55,0); cam.position.set(-0.6+sx,1.8+sy,2.3); cam.lookAt(0,1.55,0);
+      arm.gPerc.rotation.set(0.35,t*2.4,0); arm.gXan.rotation.set(0.28,0.4+Math.sin(t*2)*0.55,0);
+      pedGlow.color.setHex(0xe0f2fe); pedGlow.intensity=40; pedGlow.position.set(0.5,2.2,2.4);
+      arm.gunGrp.position.set(0,1.55,0); cam.position.set(0.25+sx,1.95+sy,2.15); cam.lookAt(0,1.5,0);
       invBadge.style.display="block";
     } else if(si>=17&&si<=22){
       // 7 CARS MONTAGE (si=20 shows Priora + Camry together; si=22 = BOUNCING BROWN MAYBACH GLS 600!)
-      grpCars.visible=true;
+      grpRoad.visible=true; grpCars.visible=true;
       if(si===20){
-        cars[3].g.visible=true; cars[3].g.position.set(-2.6,0,0); cars[3].g.rotation.y=0.35;
-        cars[4].g.visible=true; cars[4].g.position.set(2.6,0,0); cars[4].g.rotation.y=-0.35;
-        cam.position.set(sx,2.2+sy,9.6-p*1.4); cam.lookAt(0,0.9,0);
+        cars[3].g.visible=true; cars[3].g.position.set(-2.85,0,0); cars[3].g.rotation.y=0.38;
+        cars[4].g.visible=true; cars[4].g.position.set(2.85,0,0); cars[4].g.rotation.y=-0.38;
+        cam.position.set(sx,2.4+sy,11.2-p*1.0); cam.lookAt(0,0.85,0);
       } else {
         const ci = si===17?0:si===18?1:si===19?2:si===21?5:6;
         const car = cars[ci]; car.g.visible=true;
-        const bounceY = si===22 ? Math.abs(Math.sin(t*7.2))*0.64 : 0;
+        const bounceY = si===22 ? Math.abs(Math.sin(t*7.2))*0.56 : 0;
         car.g.position.set(0, bounceY, 0);
-        car.g.rotation.set(si===22?Math.sin(t*7.2)*0.065:0, (si>=21?-0.5+p*2.1:-0.9+p*1.8), 0);
+        car.g.rotation.set(si===22?Math.sin(t*7.2)*0.055:0, 0.58+(p-0.5)*0.95, 0);
         setBeamOp(car,0.42);
         if(car.uGlow){car.uGlow.material.opacity=0.88;car.uGlow.material.color.setHex([0x84cc16,0xef4444,0x22d3ee,0xffffff,0xfacc15,0xa855f7,0xd97706][ci]);}
-        cam.position.set(Math.sin(p*1.4)*1.5+sx,(si===22?1.95:1.6)+sy,si===22?6.8-p*0.8:6.0-p*0.7);
-        cam.lookAt(0,0.95+bounceY*0.35,0);
+        cam.position.set(Math.sin((p-0.5)*0.8)*0.9+sx,(si===22?2.15:1.75)+sy,si===22?7.5-p*0.6:6.8-p*0.6);
+        cam.lookAt(0,0.9+bounceY*0.35,0);
       }
     } else if(si===23){
       // NEW: REAL 3D CAR-ON-CAR COLLISION SHOT (Corvette C8 slams Priora!)
-      grpCars.visible=true;
+      grpRoad.visible=true; grpCars.visible=true;
       const c8=cars[1], pr=cars[3]; c8.g.visible=true; pr.g.visible=true;
       const hitP=0.45, imp=Math.max(0,p-hitP);
-      c8.g.position.set(p<hitP?-9+p/hitP*6.7:-2.3-imp*2.8,0,0); c8.g.rotation.set(0,Math.PI/2+(imp>0?imp*0.4:0),0);
-      pr.g.position.set(p<hitP?2.4:2.4+imp*7.5,0,imp*1.8); pr.g.rotation.set(0,-Math.PI/2+(imp>0?-imp*1.6:0),0);
+      c8.g.position.set(p<hitP?-9+p/hitP*6.7:-2.3-imp*2.4,0,0); c8.g.rotation.set(0,Math.PI/2+(imp>0?imp*0.35:0),0);
+      pr.g.position.set(p<hitP?2.4:2.4+imp*6.5,0,imp*1.5); pr.g.rotation.set(0,-Math.PI/2+(imp>0?-imp*1.4:0),0);
       if(p>=hitP&&p<hitP+0.12) flashA=0.85;
-      cam.position.set(sx,2.8+sy,10.5-p*1.5); cam.lookAt(0,0.9,0);
+      cam.position.set(sx,3.0+sy,12.2-p*1.2); cam.lookAt(0,0.85,0);
     } else if(si===24){
-      grpPhone.visible=true; phMock.time=t; phone3D.draw && phone3D.draw();
-      phone3D.root.rotation.set(Math.sin(t*2)*0.12,-0.35+Math.sin(t*2.4)*0.48,Math.cos(t*1.8)*0.06);
-      cam.position.set(sx,1.55+sy,4.1-p*0.6); cam.lookAt(0,1.5,0);
+      grpPhone.visible=true; phMock.time=t;
+      const wantV = p < 0.52 ? "tunecloud" : "synapane";
+      if(curPhView !== wantV){ curPhView = wantV; phone3D.setView && phone3D.setView(wantV); }
+      else { phone3D.draw && phone3D.draw(); }
+      pedGlow.color.setHex(wantV==="tunecloud"?0xa855f7:0xfbbf24); pedGlow.intensity=24; pedGlow.position.set(0,1.8,3.6);
+      phone3D.root.rotation.set(Math.sin(t*2)*0.06,-0.16+Math.sin(t*2)*0.24,Math.cos(t*1.6)*0.03);
+      cam.position.set(sx,1.62+sy,4.55-p*0.45); cam.lookAt(0,1.38,0);
     } else if(si>=25&&si<=27){
       // REAL 3D GUNS (muzzle flash AT BARREL TIP!) + 1200 RPM GLOCK SWITCH + KNIFE + 50₸!
       grpArm.visible=true; grpFx3.visible=true; arm.gunGrp.visible=true;
-      arm.gDraco.visible=si===25; arm.gGlock.visible=si===26; arm.gArp.visible=si===25&&p>0.5;
-      if(si===25&&p>0.5){arm.gDraco.visible=false;}
+      arm.gDraco.visible=si===25&&p<=0.5; arm.gGlock.visible=si===26; arm.gArp.visible=si===25&&p>0.5;
       arm.gKnife.visible=si===27; arm.lLine.visible=si===26; arm.lDot.visible=si===26;
+      pedGlow.color.setHex(0xe2e8f0); pedGlow.intensity=42; pedGlow.position.set(0.6,2.2,3.4);
       const fire = si<27 && Math.sin(t*(si===26?95:48))>0.1;
       arm.mFlash.visible=fire;
       if(si<27){
         const isGl=si===26;
         arm.mFlash.position.set(0,isGl?0.032:0.008,isGl?-0.14:(p>0.5?-0.48:-0.51));
         arm.mFlash.rotation.z=t*22;
-        arm.gunGrp.rotation.set(0.05,Math.PI/2+Math.sin(t*5)*0.45,fire?0.1:0);
-        arm.gunGrp.position.set(0,1.65,0); arm.gunGrp.updateMatrixWorld(true);
+        arm.gunGrp.rotation.set(0.05,(isGl?Math.PI*0.66:Math.PI/2)+Math.sin(t*4)*0.22,fire?0.08:0);
+        arm.gunGrp.position.set(0,1.68,0); arm.gunGrp.updateMatrixWorld(true);
         arm.mFlash.getWorldPosition(tmpV); gunL.position.copy(tmpV);
-      } else { arm.mKTip.color.setHex(0xb00000); arm.gunGrp.rotation.set(0.25,t*6.5,0.45); arm.gunGrp.position.set(0,1.55,0); }
-      gunL.intensity = fire?50:0;
-      if(si===26){const lp=arm.lLine.geometry.attributes.position;lp.setXYZ(0,0,0,0);lp.setXYZ(1,0,0,-2.6);lp.needsUpdate=true;arm.lDot.position.copy(arm.lLine.position).add(Rt(0,0,-2.6));}
+      } else { arm.mKTip.color.setHex(0xb00000); arm.gunGrp.scale.setScalar(7.6); arm.gunGrp.rotation.set(0.32,0.9+t*2.4,0.45); arm.gunGrp.position.set(0,1.42,0); }
+      gunL.intensity = fire?44:0;
+      if(si===26){
+        arm.gunGrp.updateMatrixWorld(true);
+        const sW=arm.gunGrp.localToWorld(Rt(0,-0.032,-0.115)), eW=arm.gunGrp.localToWorld(Rt(0,-0.032,-0.32));
+        const lp=arm.lLine.geometry.attributes.position;
+        lp.setXYZ(0,sW.x,sW.y,sW.z); lp.setXYZ(1,eW.x,eW.y,eW.z); lp.needsUpdate=true;
+        arm.lDot.position.copy(eW); arm.lDot.scale.setScalar(0.055);
+      }
       bills.forEach(b=>{if(!b.act)return;b.m.position.x+=b.vx*dt;b.m.position.y+=b.vy*dt;b.m.position.z+=b.vz*dt;b.vy-=9*dt;if(b.m.position.y<0.15){b.m.position.y=0.15;b.vy*=-0.3;}});
       bloodV.forEach(b=>{if(!b.act)return;b.m.position.x+=b.vx*dt;b.m.position.y+=b.vy*dt;b.m.position.z+=b.vz*dt;b.vy-=12*dt;if(b.m.position.y<0.08){b.m.position.y=0.08;b.vy=0;}});
-      cam.position.set(Math.sin(p*2.2)*0.9+sx,1.85+sy,4.1-p*0.6); cam.lookAt(0,1.6,0);
-      baseFov=58+(fire?7:0)+beatPulse*6;
+      cam.position.set(Math.sin((p-0.5)*0.9)*0.6+sx,1.9+sy,si===26?3.5-p*0.3:4.45-p*0.4); cam.lookAt(0,1.58,0);
+      baseFov=58+(fire?5:0)+beatPulse*5;
     } else if(si===28){
       // TRIPLE OVERDRIVE x3 + POLICE!
-      grpPol.visible=true; pol.g.visible=true;
+      grpRoad.visible=true; grpPol.visible=true; pol.g.visible=true;
       const red=Math.floor(t*14)%2===0;
-      copRed.intensity=red?48:0; copBlu.intensity=red?0:48;
-      pol.g.position.set(0,0,-5+p*8.5);
-      pol.cops && pol.cops.forEach((cp,i)=>{cp.g.visible=true;cp.g.position.set(i===0?-2.2:2.2,0,1.2);});
-      copStrobe.style.opacity=0.8;
+      copRed.intensity=red?56:0; copBlu.intensity=red?0:56;
+      pedGlow.color.setHex(red?0xef4444:0x3b82f6); pedGlow.intensity=34; pedGlow.position.set(0,3.2,4.5);
+      pol.g.position.set(0,0,-3.2+p*5.6); pol.g.rotation.y=0.22;
+      pol.cops && pol.cops.forEach((cp,i)=>{cp.g.visible=true;cp.g.position.set(i===0?-2.35:2.35,0,1.4);});
+      copStrobe.style.opacity=0.82;
       const gr=red?"linear-gradient(90deg,#ef4444 0 46%,#3b82f6 54% 100%)":"linear-gradient(90deg,#3b82f6 0 46%,#ef4444 54% 100%)";
       csT.style.background=gr; csB.style.background=gr;
       starsEl.style.display="flex"; [...starsEl.children].forEach((e,i)=>e.classList.toggle("on",i<5));
-      comboVig.style.opacity=0.95; comboVig.style.filter=`hue-rotate(${Math.round(t*220)%360}deg)`;
-      const inv=Math.sin(t*3.8)>0.86?0.85:0;
-      canvas.style.filter=`saturate(3.1) contrast(1.45) hue-rotate(${Math.round(t*220)%360}deg) invert(${inv}) blur(${(0.6+Math.abs(Math.sin(t*2.5))).toFixed(2)}px)`;
-      canvas.style.transform=`scale(${(1.06+Math.sin(t*3)*0.03).toFixed(3)})`;
-      cam.position.set(Math.sin(t*3)*2.2+sx,1.9+sy,7.8-p*1.8); cam.lookAt(0,1.2,pol.g.position.z);
-      cam.rotation.z+=Math.sin(t*2.6)*0.12;
-      baseFov=64+Math.sin(t*2.8)*18;
+      comboVig.style.opacity=0.9; comboVig.style.filter=`hue-rotate(${Math.round(t*220)%360}deg)`;
+      const inv=Math.sin(t*7.2)>0.96?0.85:0;
+      canvas.style.filter=`saturate(2.45) contrast(1.28) hue-rotate(${Math.round(t*180)%360}deg) invert(${inv})`;
+      canvas.style.transform=`scale(${(1.04+Math.sin(t*3)*0.025).toFixed(3)})`;
+      cam.position.set(Math.sin(t*2.6)*1.6+sx,2.0+sy,8.2-p*1.4); cam.lookAt(0,1.15,pol.g.position.z);
+      cam.rotation.z+=Math.sin(t*2.4)*0.07;
+      baseFov=62+Math.sin(t*2.6)*10;
     } else {
       // OUTRO: Bouncing GLS 600 + Nettspend + Bleood + Chrome Title!
-      grpCars.visible=true; grpChars.visible=true;
-      const gls=cars[6]; gls.g.visible=true; gls.g.position.set(0,Math.abs(Math.sin(t*6.8))*0.5,-1.5); gls.g.rotation.set(Math.sin(t*6.8)*0.04,Math.PI/4,0);
-      cNett.g.visible=true; cNett.g.position.set(-2.5,0,2.2); cNett.g.rotation.y=0.3;
-      cBleood.g.visible=true; cBleood.g.position.set(2.5,0,2.2); cBleood.g.rotation.y=-0.3;
+      grpRoad.visible=true; grpCars.visible=true; grpChars.visible=true;
+      const gls=cars[6]; gls.g.visible=true; gls.g.position.set(0,Math.abs(Math.sin(t*6.8))*0.42,-1.6); gls.g.rotation.set(Math.sin(t*6.8)*0.035,0.45,0);
+      cNett.g.visible=true; cNett.g.position.set(-3.3,0,1.5); cNett.g.rotation.y=0.35;
+      cBleood.g.visible=true; cBleood.g.position.set(3.3,0,1.5); cBleood.g.rotation.y=-0.35;
+      pedGlow.color.setHex(0xf8fafc); pedGlow.intensity=34; pedGlow.position.set(0,2.5,6.0);
       pedRing.material.color.setHex(0xec4899);
-      const a=p*Math.PI*1.3; cam.position.set(Math.sin(a)*9.6,3.2,Math.cos(a)*9.6); cam.lookAt(0,1.3,0);
-      cSlam.style.opacity=1; cSlam.style.transform=`scale(${1+beatPulse*0.04})`;
+      const a=(p-0.5)*0.7; cam.position.set(Math.sin(a)*10.8,2.95,Math.cos(a)*10.8); cam.lookAt(0,1.65,0);
+      cSlam.style.opacity=1; cSlam.style.justifyContent="flex-start"; cSlam.style.paddingTop="140px"; cSlam.style.transform=`scale(${0.72+beatPulse*0.03})`;
       outroCta.style.display="flex";
     }
 
