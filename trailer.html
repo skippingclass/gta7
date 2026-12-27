@@ -4105,7 +4105,7 @@ function buildArsenalAndCup(s){let gunGrp=ft(s),gDraco=ft(gunGrp),gGlock=ft(gunG
   try{
     if(location.protocol!=="file:"){
       globalThis.__THREE_NS=Tt;
-      const __tIdb=()=>{return new Promise((res,rej)=>{if(typeof indexedDB==="undefined")return rej();const q=indexedDB.open("gta7_assets_v5",1);q.onupgradeneeded=()=>{if(!q.result.objectStoreNames.contains("files"))q.result.createObjectStore("files")};q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)})};
+      const __tIdb=()=>{return new Promise((res,rej)=>{if(typeof indexedDB==="undefined")return rej();const q=indexedDB.open("gta7_assets_v6",1);q.onupgradeneeded=()=>{if(!q.result.objectStoreNames.contains("files"))q.result.createObjectStore("files")};q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)})};
       const __tFetch=async(url)=>{const tm=ms=>new Promise((_,rj)=>setTimeout(()=>rj(new Error("to")),ms));try{const db=await Promise.race([__tIdb(),tm(1500)]);const hit=await Promise.race([new Promise(rs=>{const tx=db.transaction("files","readonly").objectStore("files").get(url);tx.onsuccess=()=>rs(tx.result||null);tx.onerror=()=>rs(null)}),tm(1500)]);if(hit&&hit.byteLength>0)return hit;const r=await fetch(url);if(!r.ok)throw new Error(r.status);const buf=await r.arrayBuffer();try{db.transaction("files","readwrite").objectStore("files").put(buf.slice(0),url)}catch{}return buf}catch{const r=await fetch(url);return await r.arrayBuffer()}};
       const __loadG=()=>new Promise((res,rej)=>{if(globalThis.GLTFLoader)return res(globalThis.GLTFLoader);const el=document.createElement("script");el.src="assets/vendor/GLTFLoader.js";el.onload=()=>globalThis.GLTFLoader?res(globalThis.GLTFLoader):rej();el.onerror=rej;document.head.appendChild(el)});
       __loadG().then(GL=>{
